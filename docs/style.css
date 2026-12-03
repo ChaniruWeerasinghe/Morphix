@@ -30,6 +30,32 @@ body {
   position: relative;
 }
 
+.bg-glow {
+  position: fixed;
+  top: -140px;
+  left: 50%;
+  width: 720px;
+  height: 460px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 72%);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: 0;
+  animation: glowDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes glowDrift {
+  0% {
+    transform: translate(-65%, 0) scale(1);
+  }
+  50% {
+    transform: translate(-35%, 60px) scale(1.08);
+  }
+  100% {
+    transform: translate(-55%, 20px) scale(0.96);
+  }
+}
+
 .bg-grid {
   position: fixed;
   inset: 0;
