@@ -215,9 +215,16 @@
 
     <!-- Releases / Version Archive -->
     <section class="section" id="releases">
-      <div class="section-head">
-        <span class="eyebrow-text">Version Archive</span>
-        <h2>Releases &amp; Changelog</h2>
+      <div class="releases-header">
+        <div class="releases-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M3 12H7L10 5L14 19L17 12H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="releases-heading">RELEASES</h2>
+          <span class="releases-sub">VERSION ARCHIVE</span>
+        </div>
       </div>
 
       <div id="releases-list" class="releases-list">
@@ -317,17 +324,17 @@
               .join("");
 
             return `
-              <article class="release-row">
+              <article class="release-row ${idx === 0 ? "is-current" : ""}">
                 <div class="release-meta">
                   <span class="release-ver">${rel.tag_name}</span>
                   <span class="release-date">${date}</span>
                 </div>
                 <div class="release-body">
-                  <div class="release-title-row">
-                    <strong>${(rel.name || rel.tag_name).replace(/</g, "&lt;")}</strong>
-                    ${idx === 0 ? '<span class="release-badge">LATEST</span>' : ""}
-                  </div>
+                  <strong>${(rel.name || rel.tag_name).replace(/</g, "&lt;")}</strong>
                   ${bodyHtml}
+                </div>
+                <div class="release-badge-col">
+                  ${idx === 0 ? '<span class="release-badge">CURRENT</span>' : ""}
                 </div>
               </article>
             `;
