@@ -25,8 +25,10 @@
         <nav class="nav-links">
           <a href="#features">Features</a>
           <a href="#formats">Formats</a>
+          <a href="#releases">Releases</a>
           <a href="#install">Installer</a>
           <a
+            id="nav-download-btn"
             href="https://github.com/ChaniruWeerasinghe/Morphix-PC-Release/releases/latest/download/Morphix-Setup-v0.1.0.exe"
             class="nav-btn"
           >
@@ -51,6 +53,7 @@
           </p>
           <div class="hero-actions">
             <a
+              id="hero-download-btn"
               href="https://github.com/ChaniruWeerasinghe/Morphix-PC-Release/releases/latest/download/Morphix-Setup-v0.1.0.exe"
               class="btn-primary"
             >
@@ -204,6 +207,18 @@
         </div>
       </section>
 
+      <!-- Releases / Version Archive -->
+      <section class="section" id="releases">
+        <div class="section-head">
+          <span class="eyebrow-text">Version Archive</span>
+          <h2>Releases & Changelog</h2>
+        </div>
+
+        <div id="releases-list" class="releases-list">
+          <div class="release-empty">Loading releases from GitHub...</div>
+        </div>
+      </section>
+
       <!-- Installer CTA -->
       <section class="cta-band" id="install">
         <div>
@@ -214,6 +229,7 @@
           </p>
         </div>
         <a
+          id="cta-download-btn"
           href="https://github.com/ChaniruWeerasinghe/Morphix-PC-Release/releases/latest/download/Morphix-Setup-v0.1.0.exe"
           class="btn-primary"
         >
@@ -229,6 +245,7 @@
           <a href="#download">Download</a>
           <a href="#features">Features</a>
           <a href="#formats">Formats</a>
+          <a href="#releases">Releases</a>
           <a href="#install">Installer</a>
         </div>
         <div class="footer-col">
@@ -240,9 +257,80 @@
         <div class="footer-col">
           <strong>Morphix</strong>
           <span>Offline Windows Media Converter</span>
-          <span>v0.1.0 • x64</span>
+          <span id="footer-ver">v0.1.0 • x64</span>
         </div>
       </div>
     </footer>
+
+    <script>
+      async function loadReleases() {
+        const listEl = document.getElementById("releases-list");
+        try {
+          const res = await fetch(
+            "https://api.github.com/repos/ChaniruWeerasinghe/Morphix-PC-Release/releases"
+          );
+          if (!res.ok) throw new Error("Failed to fetch");
+          const releases = await res.json();
+          if (!Array.isArray(releases) || releases.length === 0) {
+            listEl.innerHTML = '<div class="release-empty">No releases published yet.</div>';
+            return;
+          }
+
+          const latest = releases[0];
+          const setupAsset = (latest.assets || []).find((a) =>
+            a.name.startsWith("Morphix-Setup-") && a.name.endsWith(".exe")
+          );
+          if (setupAsset) {
+            ["nav-download-btn", "hero-download-btn", "cta-download-btn"].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.setAttribute("href", setupAsset.browser_download_url);
+            });
+          }
+          const verTag = latest.tag_name || "v0.1.0";
+          const navBtn = document.getElementById("nav-download-btn");
+          const ctaBtn = document.getElementById("cta-download-btn");
+          const footerVer = document.getElementById("footer-ver");
+          if (navBtn) navBtn.textContent = "Download " + verTag;
+          if (ctaBtn) ctaBtn.textContent = "Download " + verTag;
+          if (footerVer) footerVer.textContent = verTag + " • x64";
+
+          listEl.innerHTML = releases
+            .map((rel, idx) => {
+              const date = new Date(rel.published_at || rel.created_at).toLocaleDateString(
+                "en-US",
+                { month: "short", day: "numeric", year: "numeric" }
+              );
+              const lines = (rel.body || "Initial release.")
+                .split("\n")
+                .map((l) => l.trim())
+                .filter(Boolean);
+              const bodyHtml = lines
+                .map((l) => `<p class="rel-line">${l.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>`)
+                .join("");
+
+              return `
+                <article class="release-row">
+                  <div class="release-meta">
+                    <span class="release-ver">${rel.tag_name}</span>
+                    <span class="release-date">${date}</span>
+                  </div>
+                  <div class="release-body">
+                    <div class="release-title-row">
+                      <strong>${(rel.name || rel.tag_name).replace(/</g, "&lt;")}</strong>
+                      ${idx === 0 ? '<span class="release-badge">LATEST</span>' : ""}
+                    </div>
+                    ${bodyHtml}
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+        } catch {
+          listEl.innerHTML =
+            '<div class="release-empty">Could not load changelog right now. Check GitHub Releases directly.</div>';
+        }
+      }
+      loadReleases();
+    </script>
   </body>
 </html>

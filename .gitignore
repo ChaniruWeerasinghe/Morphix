@@ -7,3 +7,5 @@ installer/src-tauri/target/
 *.log
 .DS_Store
 latest.json
+*.exe
+installer/payload.zip

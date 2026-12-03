@@ -1,36 +1,36 @@
 {
-  "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Morphix Setup",
-  "version": "0.1.0",
-  "identifier": "com.chaniru.morphix.setup",
-  "build": {
-    "beforeDevCommand": "npm run dev",
-    "devUrl": "http://localhost:1421",
-    "beforeBuildCommand": "npm run build",
-    "frontendDist": "../dist"
-  },
-  "app": {
-    "windows": [
-      {
-        "title": "Morphix Setup",
-        "width": 680,
-        "height": 460,
-        "resizable": false,
-        "center": true,
-        "decorations": false
-      }
-    ],
-    "security": {
-      "csp": null
-    }
-  },
-  "bundle": {
-    "active": false,
-    "targets": "all",
-    "icon": [
-      "icons/32x32.png",
-      "icons/128x128.png",
-      "icons/icon.ico"
-    ]
-  }
+    "$schema":  "https://schema.tauri.app/config/2",
+    "productName":  "Morphix Setup",
+    "version":  "0.1.0",
+    "identifier":  "com.chaniru.morphix.setup",
+    "build":  {
+                  "beforeDevCommand":  "npm run dev",
+                  "devUrl":  "http://localhost:1421",
+                  "beforeBuildCommand":  "npm run build",
+                  "frontendDist":  "../dist"
+              },
+    "app":  {
+                "windows":  [
+                                {
+                                    "title":  "Morphix Setup",
+                                    "width":  680,
+                                    "height":  460,
+                                    "resizable":  false,
+                                    "center":  true,
+                                    "decorations":  false
+                                }
+                            ],
+                "security":  {
+                                 "csp":  null
+                             }
+            },
+    "bundle":  {
+                   "active":  false,
+                   "targets":  "all",
+                   "icon":  [
+                                "icons/32x32.png",
+                                "icons/128x128.png",
+                                "icons/icon.ico"
+                            ]
+               }
 }

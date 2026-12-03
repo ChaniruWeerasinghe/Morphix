@@ -36,41 +36,26 @@ npm run tauri dev
 - **MINOR (`0.X.0`):** New features, formats, or presets added without breaking existing functionality.
 - **PATCH (`0.0.X`):** Bug fixes, small UI tweaks, or performance improvements.
 
-### 1. Bump Version Numbers
-Update `version` in `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json` (or run `scripts/bump_version.ps1` once created), then commit and push.
-
-### 2. Build & Sign the Windows Installer (NSIS)
-Used for both first-time installation (per-user, no UAC admin prompt) and silent in-app auto-updates:
+### 1. Run the 1-Command Release Build Script
+This automatically bumps versions (UTF-8 without BOM), builds & signs the NSIS updater binary, builds the custom 5-step `Morphix-Setup-vX.Y.Z.exe` installer, and generates `latest.json`:
 ```powershell
-$env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
-$env:TAURI_SIGNING_PRIVATE_KEY = (Get-Content "$env:USERPROFILE\.tauri\morphix.key" -Raw).Trim()
-$env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = ""
-npm run tauri build -- --bundles nsis
+powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\release.ps1" -Version "X.Y.Z" -Notes "- Summary of fixes and improvements"
 ```
 
-### 3. Generate `latest.json` (No UTF-8 BOM)
-Write `latest.json` without a UTF-8 BOM so Tauri's updater parser reads it cleanly:
-```json
-{
-  "version": "X.Y.Z",
-  "notes": "Release notes summary.",
-  "pub_date": "2026-12-03T00:00:00Z",
-  "platforms": {
-    "windows-x86_64": {
-      "signature": "<contents of .exe.sig>",
-      "url": "https://github.com/ChaniruWeerasinghe/Morphix-PC-Release/releases/download/vX.Y.Z/Morphix_X.Y.Z_x64-setup.exe"
-    }
-  }
-}
-```
-
-### 4. Publish to GitHub Releases
-Upload the installer, `.sig` signature, and `latest.json` to tag `vX.Y.Z`:
+### 2. Publish to `Morphix-PC-Release` (Always Set Title, Changelog & `--latest`)
+Upload `Morphix-Setup-vX.Y.Z.exe`, `Morphix_X.Y.Z_x64-setup.exe`, `.sig`, and `latest.json` with a clear title, bulleted changelog, and `--latest` so both the in-app updater and the website **Version Archive** update automatically:
 ```powershell
 gh release create vX.Y.Z `
+  "Morphix-Setup-vX.Y.Z.exe" `
   "src-tauri\target\release\bundle\nsis\Morphix_X.Y.Z_x64-setup.exe" `
   "src-tauri\target\release\bundle\nsis\Morphix_X.Y.Z_x64-setup.exe.sig" `
   "latest.json" `
   --repo ChaniruWeerasinghe/Morphix-PC-Release `
-  --title "Morphix vX.Y.Z"
+  --title "Morphix vX.Y.Z" `
+  --notes "- Fixed ...`n- Improved ..." `
+  --latest
 ```
+
+## Website (`docs/index.html`)
+- Hosted via GitHub Pages from `main` -> `/docs`.
+- Automatically fetches releases from `ChaniruWeerasinghe/Morphix-PC-Release` to populate the **Version Archive** changelog and point all Download buttons to the latest `Morphix-Setup-vX.Y.Z.exe`.
