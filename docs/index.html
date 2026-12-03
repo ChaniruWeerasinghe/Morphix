@@ -7,109 +7,240 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+
     <header class="nav">
       <div class="nav-inner">
-        <div class="brand">
-          <span class="brand-dot"></span>
+        <a href="#" class="brand">
+          <span class="brand-mark">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <path d="M4 6L10 12L4 18V6Z" fill="currentColor" />
+              <path d="M13 6H20V10H13V6Z" fill="#10b981" />
+              <path d="M13 14H20V18H13V14Z" fill="currentColor" opacity="0.55" />
+            </svg>
+          </span>
           <span>MORPHIX</span>
-        </div>
+        </a>
+
         <nav class="nav-links">
           <a href="#features">Features</a>
           <a href="#formats">Formats</a>
-          <a href="#download" class="nav-cta">Download</a>
+          <a href="#install">Installer</a>
+          <a
+            href="https://github.com/ChaniruWeerasinghe/Morphix-PC-Release/releases/latest/download/Morphix-Setup-v0.1.0.exe"
+            class="nav-btn"
+          >
+            Download v0.1.0
+          </a>
         </nav>
       </div>
     </header>
 
     <main class="container">
+      <!-- Split Editorial Hero -->
       <section class="hero" id="download">
-        <span class="pill">Windows 10 / 11 • v0.1.0</span>
-        <h1>Convert Any Media, For Any Screen.</h1>
-        <p class="hero-sub">
-          Morphix is a lightweight, offline desktop converter powered by FFmpeg.
-          Turn videos, audio, images, and subtitles into formats that work smoothly on your TV, phone, or PC.
-        </p>
-        <div class="hero-actions">
-          <a
-            href="https://github.com/ChaniruWeerasinghe/Morphix-PC-Release/releases/latest/download/Morphix-Setup-v0.1.0.exe"
-            class="btn-primary"
-          >
-            Download for Windows (x64)
-          </a>
-          <a
-            href="https://github.com/ChaniruWeerasinghe/Morphix-PC-Release/releases"
-            target="_blank"
-            rel="noopener"
-            class="btn-secondary"
-          >
-            All Releases
-          </a>
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Windows 10 / 11 (x64) • Offline Engine</span>
+          </div>
+          <h1>Convert any media.<br />Play on any screen.</h1>
+          <p class="hero-sub">
+            Morphix is a lightweight desktop converter powered by FFmpeg.
+            Turn 4K videos, audio, images, and subtitles into formats your TV, phone, or browser understands—with zero cloud uploads.
+          </p>
+          <div class="hero-actions">
+            <a
+              href="https://github.com/ChaniruWeerasinghe/Morphix-PC-Release/releases/latest/download/Morphix-Setup-v0.1.0.exe"
+              class="btn-primary"
+            >
+              Download Morphix Setup
+            </a>
+            <a
+              href="https://github.com/ChaniruWeerasinghe/Morphix-PC-Release/releases"
+              target="_blank"
+              rel="noopener"
+              class="btn-secondary"
+            >
+              Release Notes
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span>Per-user install (no admin prompt)</span>
+            <span>•</span>
+            <span>Auto-updates built in</span>
+          </div>
         </div>
-        <p class="hero-note">No account required • 100% offline processing • Auto-updates built in</p>
+
+        <!-- Realistic Studio Window Preview -->
+        <div class="preview-frame" aria-hidden="true">
+          <div class="preview-bar">
+            <div class="preview-title">
+              <span class="preview-sq"></span>
+              <span>MORPHIX</span>
+              <span class="preview-ver">0.1.0</span>
+            </div>
+            <div class="preview-status">
+              <span class="eyebrow-dot"></span>
+              <span>FFmpeg Ready</span>
+            </div>
+          </div>
+          <div class="preview-body">
+            <div class="preview-rail">
+              <div class="p-nav active"><span>All Files</span><span>2</span></div>
+              <div class="p-nav"><span>Video</span><span>1</span></div>
+              <div class="p-nav"><span>Audio</span><span>0</span></div>
+              <div class="p-nav"><span>Images</span><span>1</span></div>
+              <div class="p-nav"><span>Subtitles</span><span>0</span></div>
+            </div>
+            <div class="preview-stage">
+              <div class="p-card">
+                <div class="p-card-top">
+                  <span class="p-name">4K_Movie_Final.webm</span>
+                  <span class="p-tag">DONE</span>
+                </div>
+                <div class="p-pills">
+                  <span>av1 3840x2160</span>
+                  <span>aac 48kHz</span>
+                  <span>44.2x</span>
+                </div>
+                <div class="p-bar"><div class="p-fill" style="width:100%"></div></div>
+              </div>
+              <div class="p-card">
+                <div class="p-card-top">
+                  <span class="p-name">Studio_Banner.png</span>
+                  <span class="p-tag running">78%</span>
+                </div>
+                <div class="p-pills">
+                  <span>webp</span>
+                  <span>width 1920px</span>
+                  <span>q 85</span>
+                </div>
+                <div class="p-bar"><div class="p-fill" style="width:78%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
+      <!-- Bento Features -->
       <section class="section" id="features">
-        <h2>Built for Speed & Simplicity</h2>
-        <div class="grid">
-          <div class="item">
-            <h3>Device Presets</h3>
-            <p>One-click presets for Smart TV (LG/Samsung 4K), Phone, WhatsApp, and Web.</p>
+        <div class="section-head">
+          <span class="eyebrow-text">Capabilities</span>
+          <h2>Everything you need, nothing bloated.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento bento-wide">
+            <span class="bento-num">01</span>
+            <h3>One-Click Device Presets</h3>
+            <p>
+              Do not guess codecs or bitrates. Pick Smart TV (LG / Samsung 4K), Phone (iPhone / Android), WhatsApp / Discord, or Web—Morphix configures video and audio automatically.
+            </p>
           </div>
-          <div class="item">
+          <div class="bento">
+            <span class="bento-num">02</span>
             <h3>Fast Remux</h3>
-            <p>Change file containers like WEBM to MKV in seconds with zero quality loss.</p>
+            <p>
+              Switch containers like WEBM to MKV in seconds by copying video streams directly with zero quality loss.
+            </p>
           </div>
-          <div class="item">
-            <h3>Trim & Image Resize</h3>
-            <p>Cut clips by timestamp, resize images by width, and adjust compression quality.</p>
+          <div class="bento">
+            <span class="bento-num">03</span>
+            <h3>Trim & Attach</h3>
+            <p>
+              Cut clips by exact timestamps (HH:MM:SS) or attach external audio and subtitle files directly into your video.
+            </p>
           </div>
-          <div class="item">
+          <div class="bento">
+            <span class="bento-num">04</span>
+            <h3>Image Resize & Quality</h3>
+            <p>
+              Convert PNG, JPG, WEBP, ICO, and AVIF while resizing width and tuning compression quality.
+            </p>
+          </div>
+          <div class="bento bento-wide">
+            <span class="bento-num">05</span>
             <h3>Smart Safety Checks</h3>
-            <p>Detects incompatible formats and invalid trim times before running FFmpeg.</p>
+            <p>
+              Morphix inspects every file with FFprobe and blocks incompatible combinations (like turning an image into MP3 or trimming past the end) before wasting time.
+            </p>
           </div>
         </div>
       </section>
 
+      <!-- Format Matrix -->
       <section class="section" id="formats">
-        <h2>Supported Formats</h2>
-        <div class="grid">
-          <div class="item">
+        <div class="section-head">
+          <span class="eyebrow-text">Format Matrix</span>
+          <h2>Built for every media type.</h2>
+        </div>
+
+        <div class="matrix">
+          <div class="matrix-col">
             <h3>Video</h3>
-            <p>MP4, MKV, WEBM, MOV, AVI, GIF</p>
+            <div class="chips">
+              <span>MP4</span><span>MKV</span><span>WEBM</span><span>MOV</span><span>AVI</span><span>GIF</span>
+            </div>
           </div>
-          <div class="item">
+          <div class="matrix-col">
             <h3>Audio</h3>
-            <p>MP3, WAV, AAC, FLAC, M4A, OGG</p>
+            <div class="chips">
+              <span>MP3</span><span>WAV</span><span>AAC</span><span>FLAC</span><span>M4A</span><span>OGG</span>
+            </div>
           </div>
-          <div class="item">
+          <div class="matrix-col">
             <h3>Images</h3>
-            <p>PNG, JPG, WEBP, ICO, AVIF, BMP</p>
+            <div class="chips">
+              <span>PNG</span><span>JPG</span><span>WEBP</span><span>ICO</span><span>AVIF</span><span>BMP</span>
+            </div>
           </div>
-          <div class="item">
+          <div class="matrix-col">
             <h3>Subtitles</h3>
-            <p>VTT, SRT, ASS (convert or attach)</p>
+            <div class="chips">
+              <span>VTT</span><span>SRT</span><span>ASS</span>
+            </div>
           </div>
         </div>
+      </section>
+
+      <!-- Installer CTA -->
+      <section class="cta-band" id="install">
+        <div>
+          <span class="eyebrow-text">Clean Windows Setup</span>
+          <h2>5-step custom installer, zero clutter.</h2>
+          <p>
+            Installs per-user without admin prompts, includes a clean uninstaller, and updates itself right inside the app.
+          </p>
+        </div>
+        <a
+          href="https://github.com/ChaniruWeerasinghe/Morphix-PC-Release/releases/latest/download/Morphix-Setup-v0.1.0.exe"
+          class="btn-primary"
+        >
+          Download v0.1.0
+        </a>
       </section>
     </main>
 
     <footer class="footer">
       <div class="footer-inner">
-        <div>
+        <div class="footer-col">
           <strong>Navigation</strong>
           <a href="#download">Download</a>
           <a href="#features">Features</a>
           <a href="#formats">Formats</a>
+          <a href="#install">Installer</a>
         </div>
-        <div>
+        <div class="footer-col">
           <strong>Build Stack</strong>
           <span>Tauri v2 (Rust)</span>
           <span>React + TypeScript</span>
-          <span>FFmpeg</span>
+          <span>FFmpeg + FFprobe</span>
         </div>
-        <div>
+        <div class="footer-col">
           <strong>Morphix</strong>
           <span>Offline Windows Media Converter</span>
+          <span>v0.1.0 • x64</span>
         </div>
       </div>
     </footer>
