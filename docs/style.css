@@ -32,27 +32,33 @@ body {
 
 .bg-glow {
   position: fixed;
-  top: -140px;
-  left: 50%;
-  width: 720px;
-  height: 460px;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.04) 45%, transparent 72%);
-  filter: blur(48px);
+  top: -180px;
+  left: -10%;
+  width: 120%;
+  height: 520px;
+  background:
+    radial-gradient(60% 38% at 25% 40%, rgba(16, 185, 129, 0.16) 0%, transparent 70%),
+    radial-gradient(55% 32% at 65% 28%, rgba(16, 185, 129, 0.12) 0%, transparent 72%),
+    radial-gradient(45% 28% at 85% 55%, rgba(16, 185, 129, 0.09) 0%, transparent 70%);
+  filter: blur(56px);
+  transform: skewY(-6deg);
   pointer-events: none;
   z-index: 0;
-  animation: glowDrift 18s ease-in-out infinite alternate;
+  animation: auroraFlow 22s ease-in-out infinite alternate;
 }
 
-@keyframes glowDrift {
+@keyframes auroraFlow {
   0% {
-    transform: translate(-65%, 0) scale(1);
+    transform: translate(-4%, 0) skewY(-6deg) scaleX(1);
+    opacity: 0.85;
   }
   50% {
-    transform: translate(-35%, 60px) scale(1.08);
+    transform: translate(4%, 35px) skewY(-3deg) scaleX(1.06);
+    opacity: 1;
   }
   100% {
-    transform: translate(-55%, 20px) scale(0.96);
+    transform: translate(-2%, 15px) skewY(-8deg) scaleX(0.97);
+    opacity: 0.9;
   }
 }
 
