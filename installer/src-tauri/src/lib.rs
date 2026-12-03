@@ -26,6 +26,11 @@ fn get_default_install_dir() -> String {
     PathBuf::from(base).join("Morphix").to_string_lossy().to_string()
 }
 
+#[tauri::command]
+fn check_existing_install(install_dir: String) -> bool {
+    PathBuf::from(install_dir).join("morphix.exe").exists()
+}
+
 fn emit_progress(window: &Window, percent: u8, status: &str) {
     let _ = window.emit(
         "install-progress",
@@ -128,6 +133,17 @@ fn start_install(window: Window, install_dir: String, create_shortcut: bool) -> 
     }
 
     std::thread::spawn(move || {
+        emit_progress(&window, 3, "Stopping any running Morphix instance...");
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            const CREATE_NO_WINDOW: u32 = 0x08000000;
+            let _ = Command::new("powershell")
+                .args(["-NoProfile", "-Command", "Stop-Process -Name 'morphix' -Force -ErrorAction SilentlyContinue"])
+                .creation_flags(CREATE_NO_WINDOW)
+                .status();
+        }
+
         emit_progress(&window, 5, "Creating install directory...");
         if let Err(e) = fs::create_dir_all(&target_dir) {
             emit_progress(&window, 0, &format!("Error: {e}"));
@@ -214,6 +230,7 @@ fn create_windows_shortcuts_and_reg(install_dir: &Path, create_desktop: bool) {
         String::new()
     };
 
+    let ver = env!("CARGO_PKG_VERSION");
     let start_cmd = format!(
         "$ws = New-Object -ComObject WScript.Shell; \
          $sm = \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Morphix.lnk\"; \
@@ -222,7 +239,7 @@ fn create_windows_shortcuts_and_reg(install_dir: &Path, create_desktop: bool) {
          $reg = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Morphix'; \
          New-Item -Path $reg -Force | Out-Null; \
          Set-ItemProperty -Path $reg -Name 'DisplayName' -Value 'Morphix'; \
-         Set-ItemProperty -Path $reg -Name 'DisplayVersion' -Value '0.1.0'; \
+         Set-ItemProperty -Path $reg -Name 'DisplayVersion' -Value '{ver}'; \
          Set-ItemProperty -Path $reg -Name 'Publisher' -Value 'Chaniru Weerasinghe'; \
          Set-ItemProperty -Path $reg -Name 'DisplayIcon' -Value '{exe_str}'; \
          Set-ItemProperty -Path $reg -Name 'InstallLocation' -Value '{work_str}'; \
@@ -253,21 +270,29 @@ fn launch_app(install_dir: String) -> Result<(), String> {
 }
 
 #[tauri::command]
-fn start_uninstall(window: Window, remove_data: bool) -> Result<(), String> {
+fn start_uninstall(window: Window, remove_settings: bool, remove_ffmpeg: bool) -> Result<(), String> {
     std::thread::spawn(move || {
-        emit_progress(&window, 20, "Removing shortcuts and registry...");
-        let data_cmd = if remove_data {
-            "Remove-Item -Path \"$env:LOCALAPPDATA\\com.chaniru.morphix\" -Recurse -Force -ErrorAction SilentlyContinue;"
+        emit_progress(&window, 25, "Stopping Morphix and removing shortcuts...");
+        let settings_cmd = if remove_settings {
+            "Remove-Item -Path \"$env:LOCALAPPDATA\\com.chaniru.morphix\\EBWebView\" -Recurse -Force -ErrorAction SilentlyContinue;"
         } else {
             ""
         };
+        let ffmpeg_cmd = if remove_ffmpeg {
+            "Remove-Item -Path \"$env:LOCALAPPDATA\\com.chaniru.morphix\\bin\" -Recurse -Force -ErrorAction SilentlyContinue;"
+        } else {
+            ""
+        };
+        let install_dir = get_default_install_dir().replace('\'', "''");
         let cmd = format!(
             "Stop-Process -Name 'morphix' -Force -ErrorAction SilentlyContinue; \
+             Start-Sleep -Milliseconds 300; \
              $desk = [Environment]::GetFolderPath('Desktop'); \
              Remove-Item -Path \"$desk\\Morphix.lnk\" -Force -ErrorAction SilentlyContinue; \
              Remove-Item -Path \"$env:APPDATA\\Microsoft\\Windows\\Start Menu\\Programs\\Morphix.lnk\" -Force -ErrorAction SilentlyContinue; \
              Remove-Item -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Morphix' -Recurse -Force -ErrorAction SilentlyContinue; \
-             {data_cmd}"
+             Remove-Item -Path '{install_dir}\\morphix.exe' -Force -ErrorAction SilentlyContinue; \
+             {settings_cmd} {ffmpeg_cmd}"
         );
         #[cfg(windows)]
         {
@@ -289,6 +314,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             is_uninstall_mode,
             get_default_install_dir,
+            check_existing_install,
             start_install,
             launch_app,
             start_uninstall

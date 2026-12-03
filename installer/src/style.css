@@ -172,10 +172,12 @@ body {
 }
 
 .main {
-  padding: 28px 32px;
+  padding: 32px 34px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
+  align-items: stretch;
+  text-align: left;
   overflow-y: auto;
 }
 
@@ -242,6 +244,22 @@ body {
   font-size: 13px;
   color: var(--text);
   cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.notice-box {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--warning);
+  line-height: 1.5;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
 }
 
 .progress-track {

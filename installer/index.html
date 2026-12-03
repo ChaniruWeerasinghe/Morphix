@@ -51,6 +51,10 @@
               This wizard will install Morphix on your computer—a lightweight, offline media and image converter powered by FFmpeg.
             </p>
             <p class="sub">Click Next to review the license and continue.</p>
+            <div id="existing-notice" class="notice-box hidden">
+              <span>Morphix is already installed on this computer. Continuing will repair or update it.</span>
+              <button id="switch-uninstall-btn" class="btn btn-ghost" type="button">Uninstall Morphix Instead</button>
+            </div>
           </div>
 
           <div id="step-terms" class="hidden">
@@ -98,10 +102,18 @@
 
           <div id="step-uninstall" class="hidden">
             <h2>Uninstall Morphix</h2>
-            <p class="sub">This will remove Morphix and its shortcuts from your computer.</p>
+            <p class="sub">Choose which components you want to remove from your computer:</p>
             <label class="check-row">
-              <input id="remove-data-check" type="checkbox" />
-              <span>Also remove saved settings &amp; downloaded FFmpeg binaries</span>
+              <input id="remove-app-check" type="checkbox" checked disabled />
+              <span>Application files, shortcuts, and Windows registry entry</span>
+            </label>
+            <label class="check-row">
+              <input id="remove-settings-check" type="checkbox" />
+              <span>Saved settings &amp; default output folder preferences</span>
+            </label>
+            <label class="check-row">
+              <input id="remove-ffmpeg-check" type="checkbox" />
+              <span>Downloaded FFmpeg &amp; FFprobe binaries</span>
             </label>
           </div>
 

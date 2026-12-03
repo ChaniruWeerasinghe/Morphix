@@ -103,9 +103,10 @@ nextBtn.addEventListener("click", async () => {
   else if (current === "terms" && agreeCheck.checked) showStep("options");
   else if (current === "options" && validatePath()) await runInstall();
   else if (current === "uninstall") {
-    const removeData = (document.getElementById("remove-data-check") as HTMLInputElement).checked;
+    const removeSettings = (document.getElementById("remove-settings-check") as HTMLInputElement).checked;
+    const removeFfmpeg = (document.getElementById("remove-ffmpeg-check") as HTMLInputElement).checked;
     showStep("installing");
-    await invoke("start_uninstall", { removeData }).catch(() => undefined);
+    await invoke("start_uninstall", { removeSettings, removeFfmpeg }).catch(() => undefined);
   } else if (current === "done") {
     if (launchCheck.checked) {
       await invoke("launch_app", { installDir: installedDir }).catch(() => undefined);
@@ -142,6 +143,11 @@ document.getElementById("win-min")?.addEventListener("click", async () => {
   }
 });
 
+document.getElementById("switch-uninstall-btn")?.addEventListener("click", () => {
+  isUninstallMode = true;
+  showStep("uninstall");
+});
+
 async function bootstrap(): Promise<void> {
   try {
     const ver = await getVersion();
@@ -158,6 +164,13 @@ async function bootstrap(): Promise<void> {
     }
     const defDir = await invoke<string>("get_default_install_dir");
     installPathInput.value = defDir;
+
+    if (!isUninstallMode) {
+      const exists = await invoke<boolean>("check_existing_install", { installDir: defDir });
+      if (exists) {
+        document.getElementById("existing-notice")?.classList.remove("hidden");
+      }
+    }
   } catch {
     // Ignore
   }
