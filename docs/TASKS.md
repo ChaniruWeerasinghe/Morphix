@@ -46,3 +46,6 @@ Morphix is a lightweight, all-in-one Windows desktop media and image converter p
 - [x] Add Settings modal/panel (default output folder, replay tour, check for updates)
 - [x] Implement in-app update checker and installer UI using `tauri-plugin-updater`
 - [x] Test full NSIS build, signing, `latest.json` generation, and GitHub Release upload to `Morphix-PC-Release`
+
+## Phase 6: Future Improvements
+- [ ] Add real-time `%` and `MB/s` progress indicator for FFmpeg auto-download
